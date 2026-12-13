@@ -109,7 +109,7 @@ export class NoteRegistry {
 			return;
 		}
 		if (this.saveTimer !== null) {
-			globalThis.clearTimeout(this.saveTimer);
+			window.clearTimeout(this.saveTimer);
 			this.saveTimer = null;
 		}
 		this.dirty = false;
@@ -127,7 +127,7 @@ export class NoteRegistry {
 		if (this.saveTimer !== null) {
 			return;
 		}
-		this.saveTimer = globalThis.setTimeout(() => {
+		this.saveTimer = window.setTimeout(() => {
 			this.saveTimer = null;
 			void this.flush();
 		}, 1000) as unknown as number;

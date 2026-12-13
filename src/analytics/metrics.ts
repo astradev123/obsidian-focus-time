@@ -80,7 +80,7 @@ export function categoryForPath(path: string): string {
 	if (!top) {
 		return ROOT_CATEGORY;
 	}
-	if (top.length > 24 || /[\u0000-\u001f\u007f]/.test(top)) {
+	if (top.length > 24 || /\p{Cc}/u.test(top)) {
 		return OTHER_CATEGORY;
 	}
 	return top;
@@ -170,7 +170,7 @@ export function getRangeStats(
 	}
 	const classifiedMs = editMs + readMs;
 
-	for (const [date, kinds] of dayKinds) {
+	for (const kinds of dayKinds.values()) {
 		kinds.legacy = Math.max(0, kinds.total - kinds.edit - kinds.read);
 	}
 

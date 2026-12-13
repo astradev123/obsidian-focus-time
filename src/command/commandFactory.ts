@@ -1,4 +1,4 @@
-import {App, Notice} from 'obsidian';
+import {Notice} from 'obsidian';
 import {openDashboard} from "../view/dashboard/FocusDashboardView";
 import FocusTimePlugin from "../main";
 import I18n from "../language/i18n";
@@ -6,11 +6,8 @@ export class CommandFactory {
 
 	private plugin: FocusTimePlugin;
 
-	private app: App;
-
-	constructor(plugin: FocusTimePlugin, app: App) {
+	constructor(plugin: FocusTimePlugin) {
 		this.plugin = plugin;
-		this.app = app;
 	}
 
 	create() {

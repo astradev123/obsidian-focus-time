@@ -1,11 +1,11 @@
 {
 	"id": "focus-time",
 	"name": "Focus Time",
-	"version": "2.0.0",
-	"minAppVersion": "1.5.7",
+	"version": "2.0.1",
+	"minAppVersion": "1.8.7",
 	"description": "Track the time spent on each note and visualize the data.",
 	"author": "AstraDev",
 	"authorUrl": "https://github.com/astradev123",
-	"fundingUrl": "http://buymeacoffee.com/astradev123",
+	"fundingUrl": "https://buymeacoffee.com/astradev123",
 	"isDesktopOnly": false
 }

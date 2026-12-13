@@ -63,7 +63,7 @@ export default class FocusTimePlugin extends Plugin {
 
 		this.dailyReadDataManager = new DailyReadDataManager(this);
 		const pluginDir = this.manifest.dir ?? `${this.app.vault.configDir}/plugins/${this.manifest.id}`;
-		const deviceId = resolveDeviceId(this.app.vault.getName());
+		const deviceId = resolveDeviceId(this.app, this.app.vault.getName());
 		this._storage = new StorageService(
 			this.app,
 			pluginDir,
@@ -100,7 +100,7 @@ export default class FocusTimePlugin extends Plugin {
 		await this._dataManager.mergeFromDisk();
 		await this._settingsManager.load();
 		this.applyLanguagePreference();
-		this.settingTab?.display();
+		this.settingTab?.refresh();
 	}
 
 	public applyLanguagePreference() {
@@ -142,7 +142,7 @@ export default class FocusTimePlugin extends Plugin {
 		}
 
 		this.init();
-		this.settingTab?.display();
+		this.settingTab?.refresh();
 
 		this.registerInterval(window.setInterval(() => {
 			void this.checkExternalEvents();
@@ -181,7 +181,7 @@ export default class FocusTimePlugin extends Plugin {
 		this.addSettingTab(this.settingTab);
 
 		RibbonFactory.createLeaderboardRibbon(this, this.app);
-		new CommandFactory(this, this.app).create();
+		new CommandFactory(this).create();
 	}
 
 	public async exportCsv(): Promise<void> {

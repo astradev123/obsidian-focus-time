@@ -1,3 +1,5 @@
+import { App } from "obsidian";
+
 function randomId(length: number): string {
 	const alphabet = "abcdefghijklmnopqrstuvwxyz0123456789";
 	let result = "";
@@ -8,18 +10,19 @@ function randomId(length: number): string {
 }
 
 /**
- * Device id is stored locally and never synced, so two devices can never
- * write the same event shard.
+ * Device id is stored through Obsidian's local storage API, which is scoped to
+ * this device and never synced, so two devices can never write the same event
+ * shard.
  */
-export function resolveDeviceId(vaultName: string): string {
+export function resolveDeviceId(app: App, vaultName: string): string {
 	const key = `focus-time:device-id:${vaultName}`;
 	try {
-		const existing = window.localStorage.getItem(key);
-		if (existing && /^[a-z0-9]{4,12}$/.test(existing)) {
+		const existing = app.loadLocalStorage(key);
+		if (typeof existing === "string" && /^[a-z0-9]{4,12}$/.test(existing)) {
 			return existing;
 		}
 		const id = randomId(6);
-		window.localStorage.setItem(key, id);
+		app.saveLocalStorage(key, id);
 		return id;
 	} catch {
 		return randomId(6);

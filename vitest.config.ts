@@ -4,6 +4,7 @@ import path from "node:path";
 export default defineConfig({
 	test: {
 		environment: "node",
+		setupFiles: ["./test/setup.ts"],
 		include: ["test/**/*.test.ts"]
 	},
 	resolve: {
